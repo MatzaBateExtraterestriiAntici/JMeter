@@ -161,7 +161,7 @@
           </UniformRandomTimer>
           <hashTree/>
         </hashTree>
-        <HTTPSamplerProxy guiclass="HttpTestSampleGui" testclass="HTTPSamplerProxy" testname="Current - ${whereToSearchFor} - AQI false " enabled="false">
+        <HTTPSamplerProxy guiclass="HttpTestSampleGui" testclass="HTTPSamplerProxy" testname="Current - ${whereToSearchFor} - AQI false " enabled="true">
           <elementProp name="HTTPsampler.Arguments" elementType="Arguments" guiclass="HTTPArgumentsPanel" testclass="Arguments" testname="User Defined Variables" enabled="true">
             <collectionProp name="Arguments.arguments">
               <elementProp name="q" elementType="HTTPArgument">
@@ -206,7 +206,7 @@
           </ResponseAssertion>
           <hashTree/>
         </hashTree>
-        <TestAction guiclass="TestActionGui" testclass="TestAction" testname="Think Time" enabled="false">
+        <TestAction guiclass="TestActionGui" testclass="TestAction" testname="Think Time" enabled="true">
           <intProp name="ActionProcessor.action">1</intProp>
           <intProp name="ActionProcessor.target">0</intProp>
           <stringProp name="ActionProcessor.duration">${thinkTime}</stringProp>
@@ -289,7 +289,7 @@
               <connectTime>true</connectTime>
             </value>
           </objProp>
-          <stringProp name="filename">C:\JMeter\JmeterProject\JMeter\Results\current.json - Endurance Test - max 200 threads build 10 in 10 sec - Graph Results.csv </stringProp>
+          <stringProp name="filename">~/Results/current.json - Endurance Test - max 200 threads build 10 in 10 sec - Graph Results.csv </stringProp>
         </ResultCollector>
         <hashTree/>
         <ResultCollector guiclass="RespTimeGraphVisualizer" testclass="ResultCollector" testname="Response Time Graph" enabled="true">
@@ -326,7 +326,7 @@
               <connectTime>true</connectTime>
             </value>
           </objProp>
-          <stringProp name="filename">C:\JMeter\JmeterProject\JMeter\Results\current.json - Endurance Test - max 200 threads build 10 in 10 sec - Response Time Graph Results.csv </stringProp>
+          <stringProp name="filename">~/Results/current.json - Endurance Test - max 200 threads build 10 in 10 sec - Response Time Graph Results.csv </stringProp>
         </ResultCollector>
         <hashTree/>
         <ResultCollector guiclass="ViewResultsFullVisualizer" testclass="ResultCollector" testname="View Results Tree" enabled="true">
@@ -400,7 +400,7 @@
               <connectTime>true</connectTime>
             </value>
           </objProp>
-          <stringProp name="filename">C:\JMeter\JmeterProject\JMeter\Results\current.json - Endurance Test - max 200 threads build 10 in 10 sec - Results Table.csv </stringProp>
+          <stringProp name="filename">~/Results/current.json - Endurance Test - max 200 threads build 10 in 10 sec - Results Table.csv </stringProp>
         </ResultCollector>
         <hashTree/>
       </hashTree>
@@ -571,7 +571,7 @@
               <connectTime>true</connectTime>
             </value>
           </objProp>
-          <stringProp name="filename">C:\JMeter\JmeterProject\JMeter\Results\timezone.json - Endurance Test - max 300 threads build 10 in 20 sec  - Graph Results.csv</stringProp>
+          <stringProp name="filename">~/Results/timezone.json - Endurance Test - max 300 threads build 10 in 20 sec  - Graph Results.csv</stringProp>
         </ResultCollector>
         <hashTree/>
         <ResultCollector guiclass="RespTimeGraphVisualizer" testclass="ResultCollector" testname="Response Time Graph" enabled="true">
@@ -608,7 +608,7 @@
               <connectTime>true</connectTime>
             </value>
           </objProp>
-          <stringProp name="filename">C:\JMeter\JmeterProject\JMeter\Results\timezone.json - Endurance Test - max 300 threads build 10 in 20 sec - Response time Graph Results.csv</stringProp>
+          <stringProp name="filename">~/Results/timezone.json - Endurance Test - max 300 threads build 10 in 20 sec - Response time Graph Results.csv</stringProp>
         </ResultCollector>
         <hashTree/>
         <ResultCollector guiclass="ViewResultsFullVisualizer" testclass="ResultCollector" testname="View Results Tree" enabled="true">
@@ -682,7 +682,7 @@
               <connectTime>true</connectTime>
             </value>
           </objProp>
-          <stringProp name="filename">C:\JMeter\JmeterProject\JMeter\Results\timezone.json - Endurance Test - max 300 threads build 10 in 20 sec  - Results table.csv</stringProp>
+          <stringProp name="filename">~/Results/timezone.json - Endurance Test - max 300 threads build 10 in 20 sec  - Results table.csv</stringProp>
         </ResultCollector>
         <hashTree/>
       </hashTree>

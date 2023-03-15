@@ -23,34 +23,54 @@
             <stringProp name="Argument.value">100</stringProp>
             <stringProp name="Argument.metadata">=</stringProp>
           </elementProp>
+          <elementProp name="dateToday" elementType="Argument">
+            <stringProp name="Argument.name">dateToday</stringProp>
+            <stringProp name="Argument.value">${__time(yyyy-MM-dd,)}</stringProp>
+            <stringProp name="Argument.metadata">=</stringProp>
+          </elementProp>
           <elementProp name="date14DaysFromNow" elementType="Argument">
             <stringProp name="Argument.name">date14DaysFromNow</stringProp>
-            <stringProp name="Argument.value">${__time(yyyy-MM-dd,)}</stringProp>
+            <stringProp name="Argument.value"></stringProp>
             <stringProp name="Argument.metadata">=</stringProp>
           </elementProp>
           <elementProp name="date300DaysFromNow" elementType="Argument">
             <stringProp name="Argument.name">date300DaysFromNow</stringProp>
-            <stringProp name="Argument.value">${__time(yyyy-MM-dd,)}</stringProp>
+            <stringProp name="Argument.value"></stringProp>
             <stringProp name="Argument.metadata">=</stringProp>
           </elementProp>
           <elementProp name="dateYesterday" elementType="Argument">
             <stringProp name="Argument.name">dateYesterday</stringProp>
-            <stringProp name="Argument.value">${__time(yyyy-MM-dd,)}</stringProp>
+            <stringProp name="Argument.value"></stringProp>
             <stringProp name="Argument.metadata">=</stringProp>
           </elementProp>
           <elementProp name="date2DaysAgo" elementType="Argument">
             <stringProp name="Argument.name">date2DaysAgo</stringProp>
-            <stringProp name="Argument.value">${__time(yyyy-MM-dd,)}</stringProp>
+            <stringProp name="Argument.value"></stringProp>
             <stringProp name="Argument.metadata">=</stringProp>
           </elementProp>
           <elementProp name="dateTomorrow" elementType="Argument">
             <stringProp name="Argument.name">dateTomorrow</stringProp>
-            <stringProp name="Argument.value">${__time(yyyy-MM-dd,)}</stringProp>
+            <stringProp name="Argument.value"></stringProp>
             <stringProp name="Argument.metadata">=</stringProp>
           </elementProp>
           <elementProp name="date2DaysFromNow" elementType="Argument">
             <stringProp name="Argument.name">date2DaysFromNow</stringProp>
-            <stringProp name="Argument.value">${__time(yyyy-MM-dd,)}</stringProp>
+            <stringProp name="Argument.value"></stringProp>
+            <stringProp name="Argument.metadata">=</stringProp>
+          </elementProp>
+          <elementProp name="machineIP" elementType="Argument">
+            <stringProp name="Argument.name">machineIP</stringProp>
+            <stringProp name="Argument.value"></stringProp>
+            <stringProp name="Argument.metadata">=</stringProp>
+          </elementProp>
+          <elementProp name="machineCity" elementType="Argument">
+            <stringProp name="Argument.name">machineCity</stringProp>
+            <stringProp name="Argument.value"></stringProp>
+            <stringProp name="Argument.metadata">=</stringProp>
+          </elementProp>
+          <elementProp name="pathToScripts" elementType="Argument">
+            <stringProp name="Argument.name">pathToScripts</stringProp>
+            <stringProp name="Argument.value">C:\JMeter\JmeterProject\JMeter\Scripts</stringProp>
             <stringProp name="Argument.metadata">=</stringProp>
           </elementProp>
         </collectionProp>
@@ -130,20 +150,52 @@
         </HTTPSamplerProxy>
         <hashTree/>
       </hashTree>
-      <ThreadGroup guiclass="ThreadGroupGui" testclass="ThreadGroup" testname="/current.json Stress Test" enabled="true">
+      <ThreadGroup guiclass="ThreadGroupGui" testclass="ThreadGroup" testname="/current.json Stress Test - Parallel calls" enabled="true">
         <stringProp name="ThreadGroup.on_sample_error">continue</stringProp>
         <elementProp name="ThreadGroup.main_controller" elementType="LoopController" guiclass="LoopControlPanel" testclass="LoopController" testname="Loop Controller" enabled="true">
           <boolProp name="LoopController.continue_forever">false</boolProp>
-          <stringProp name="LoopController.loops">10</stringProp>
+          <stringProp name="LoopController.loops">1</stringProp>
         </elementProp>
-        <stringProp name="ThreadGroup.num_threads">100</stringProp>
-        <stringProp name="ThreadGroup.ramp_time">100</stringProp>
+        <stringProp name="ThreadGroup.num_threads">1</stringProp>
+        <stringProp name="ThreadGroup.ramp_time">1</stringProp>
         <boolProp name="ThreadGroup.scheduler">false</boolProp>
         <stringProp name="ThreadGroup.duration"></stringProp>
         <stringProp name="ThreadGroup.delay"></stringProp>
         <boolProp name="ThreadGroup.same_user_on_next_iteration">true</boolProp>
       </ThreadGroup>
       <hashTree>
+        <AccessLogSampler guiclass="TestBeanGUI" testclass="AccessLogSampler" testname="Access Log Sampler" enabled="false">
+          <elementProp name="HTTPsampler.Arguments" elementType="Arguments">
+            <collectionProp name="Arguments.arguments"/>
+          </elementProp>
+          <stringProp name="domain">192.168.0.1</stringProp>
+          <boolProp name="imageParsing">false</boolProp>
+          <stringProp name="logFile">~/Results/log.log</stringProp>
+          <stringProp name="parserClassName">org.apache.jmeter.protocol.http.util.accesslog.TCLogParser</stringProp>
+          <stringProp name="portString">8080</stringProp>
+        </AccessLogSampler>
+        <hashTree/>
+        <BeanShellSampler guiclass="BeanShellSamplerGui" testclass="BeanShellSampler" testname="BeanShell Sampler" enabled="false">
+          <stringProp name="BeanShellSampler.query"></stringProp>
+          <stringProp name="BeanShellSampler.filename"></stringProp>
+          <stringProp name="BeanShellSampler.parameters"></stringProp>
+          <boolProp name="BeanShellSampler.resetInterpreter">false</boolProp>
+        </BeanShellSampler>
+        <hashTree/>
+        <BeanShellPreProcessor guiclass="TestBeanGUI" testclass="BeanShellPreProcessor" testname="BeanShell PreProcessor" enabled="true">
+          <boolProp name="resetInterpreter">true</boolProp>
+          <stringProp name="parameters"></stringProp>
+          <stringProp name="filename"></stringProp>
+          <stringProp name="script">vars.put(&quot;machineIP&quot;, org.apache.jmeter.util.JMeterUtils.getLocalHostIP());</stringProp>
+        </BeanShellPreProcessor>
+        <hashTree/>
+        <BeanShellPreProcessor guiclass="TestBeanGUI" testclass="BeanShellPreProcessor" testname="BeanShell PreProcessor" enabled="true">
+          <boolProp name="resetInterpreter">false</boolProp>
+          <stringProp name="parameters"></stringProp>
+          <stringProp name="filename">${pathToScripts}/ScriptToGetLocationByIP.js</stringProp>
+          <stringProp name="script"></stringProp>
+        </BeanShellPreProcessor>
+        <hashTree/>
         <ConfigTestElement guiclass="HttpDefaultsGui" testclass="ConfigTestElement" testname="HTTP Request Defaults" enabled="true">
           <elementProp name="HTTPsampler.Arguments" elementType="Arguments" guiclass="HTTPArgumentsPanel" testclass="Arguments" testname="User Defined Variables" enabled="true">
             <collectionProp name="Arguments.arguments">
@@ -173,7 +225,7 @@
           <boolProp name="CookieManager.controlledByThreadGroup">false</boolProp>
         </CookieManager>
         <hashTree/>
-        <HTTPSamplerProxy guiclass="HttpTestSampleGui" testclass="HTTPSamplerProxy" testname="Current - ${whereToSearchFor} - AQI true " enabled="true">
+        <HTTPSamplerProxy guiclass="HttpTestSampleGui" testclass="HTTPSamplerProxy" testname="Current - ${whereToSearchFor} - AQI true " enabled="false">
           <elementProp name="HTTPsampler.Arguments" elementType="Arguments" guiclass="HTTPArgumentsPanel" testclass="Arguments" testname="User Defined Variables" enabled="true">
             <collectionProp name="Arguments.arguments">
               <elementProp name="q" elementType="HTTPArgument">
@@ -218,7 +270,7 @@
           </ResponseAssertion>
           <hashTree/>
         </hashTree>
-        <TestAction guiclass="TestActionGui" testclass="TestAction" testname="Think Time" enabled="true">
+        <TestAction guiclass="TestActionGui" testclass="TestAction" testname="Think Time" enabled="false">
           <intProp name="ActionProcessor.action">1</intProp>
           <intProp name="ActionProcessor.target">0</intProp>
           <stringProp name="ActionProcessor.duration">${thinkTime}</stringProp>
@@ -287,6 +339,157 @@
           </UniformRandomTimer>
           <hashTree/>
         </hashTree>
+        <HTTPSamplerProxy guiclass="HttpTestSampleGui" testclass="HTTPSamplerProxy" testname="Current - ${machineIP} - AQI true " enabled="true">
+          <elementProp name="HTTPsampler.Arguments" elementType="Arguments" guiclass="HTTPArgumentsPanel" testclass="Arguments" testname="User Defined Variables" enabled="true">
+            <collectionProp name="Arguments.arguments">
+              <elementProp name="q" elementType="HTTPArgument">
+                <boolProp name="HTTPArgument.always_encode">false</boolProp>
+                <stringProp name="Argument.value">${machineIP}</stringProp>
+                <stringProp name="Argument.metadata">=</stringProp>
+                <boolProp name="HTTPArgument.use_equals">true</boolProp>
+                <stringProp name="Argument.name">q</stringProp>
+              </elementProp>
+              <elementProp name="aqi" elementType="HTTPArgument">
+                <boolProp name="HTTPArgument.always_encode">false</boolProp>
+                <stringProp name="Argument.value">yes</stringProp>
+                <stringProp name="Argument.metadata">=</stringProp>
+                <boolProp name="HTTPArgument.use_equals">true</boolProp>
+                <stringProp name="Argument.name">aqi</stringProp>
+              </elementProp>
+            </collectionProp>
+          </elementProp>
+          <stringProp name="HTTPSampler.domain"></stringProp>
+          <stringProp name="HTTPSampler.port"></stringProp>
+          <stringProp name="HTTPSampler.protocol"></stringProp>
+          <stringProp name="HTTPSampler.contentEncoding"></stringProp>
+          <stringProp name="HTTPSampler.path"></stringProp>
+          <stringProp name="HTTPSampler.method">GET</stringProp>
+          <boolProp name="HTTPSampler.follow_redirects">true</boolProp>
+          <boolProp name="HTTPSampler.auto_redirects">false</boolProp>
+          <boolProp name="HTTPSampler.use_keepalive">true</boolProp>
+          <boolProp name="HTTPSampler.DO_MULTIPART_POST">false</boolProp>
+          <stringProp name="HTTPSampler.embedded_url_re"></stringProp>
+          <stringProp name="HTTPSampler.connect_timeout"></stringProp>
+          <stringProp name="HTTPSampler.response_timeout"></stringProp>
+        </HTTPSamplerProxy>
+        <hashTree>
+          <ResponseAssertion guiclass="AssertionGui" testclass="ResponseAssertion" testname="Response Assertion" enabled="true">
+            <collectionProp name="Asserion.test_strings">
+              <stringProp name="49586">200</stringProp>
+            </collectionProp>
+            <stringProp name="Assertion.custom_message"></stringProp>
+            <stringProp name="Assertion.test_field">Assertion.response_code</stringProp>
+            <boolProp name="Assertion.assume_success">false</boolProp>
+            <intProp name="Assertion.test_type">8</intProp>
+          </ResponseAssertion>
+          <hashTree/>
+        </hashTree>
+        <TestAction guiclass="TestActionGui" testclass="TestAction" testname="Think Time" enabled="true">
+          <intProp name="ActionProcessor.action">1</intProp>
+          <intProp name="ActionProcessor.target">0</intProp>
+          <stringProp name="ActionProcessor.duration">${thinkTime}</stringProp>
+        </TestAction>
+        <hashTree>
+          <UniformRandomTimer guiclass="UniformRandomTimerGui" testclass="UniformRandomTimer" testname="Pause" enabled="true">
+            <stringProp name="ConstantTimer.delay">1000</stringProp>
+            <stringProp name="RandomTimer.range">100</stringProp>
+          </UniformRandomTimer>
+          <hashTree/>
+        </hashTree>
+        <HTTPSamplerProxy guiclass="HttpTestSampleGui" testclass="HTTPSamplerProxy" testname="Current - ${machineCIty} - AQI false " enabled="true">
+          <elementProp name="HTTPsampler.Arguments" elementType="Arguments" guiclass="HTTPArgumentsPanel" testclass="Arguments" testname="User Defined Variables" enabled="true">
+            <collectionProp name="Arguments.arguments">
+              <elementProp name="q" elementType="HTTPArgument">
+                <boolProp name="HTTPArgument.always_encode">false</boolProp>
+                <stringProp name="Argument.value">${machineCIty}</stringProp>
+                <stringProp name="Argument.metadata">=</stringProp>
+                <boolProp name="HTTPArgument.use_equals">true</boolProp>
+                <stringProp name="Argument.name">q</stringProp>
+              </elementProp>
+              <elementProp name="aqi" elementType="HTTPArgument">
+                <boolProp name="HTTPArgument.always_encode">false</boolProp>
+                <stringProp name="Argument.value">no</stringProp>
+                <stringProp name="Argument.metadata">=</stringProp>
+                <boolProp name="HTTPArgument.use_equals">true</boolProp>
+                <stringProp name="Argument.name">aqi</stringProp>
+              </elementProp>
+            </collectionProp>
+          </elementProp>
+          <stringProp name="HTTPSampler.domain"></stringProp>
+          <stringProp name="HTTPSampler.port"></stringProp>
+          <stringProp name="HTTPSampler.protocol"></stringProp>
+          <stringProp name="HTTPSampler.contentEncoding"></stringProp>
+          <stringProp name="HTTPSampler.path"></stringProp>
+          <stringProp name="HTTPSampler.method">GET</stringProp>
+          <boolProp name="HTTPSampler.follow_redirects">true</boolProp>
+          <boolProp name="HTTPSampler.auto_redirects">false</boolProp>
+          <boolProp name="HTTPSampler.use_keepalive">true</boolProp>
+          <boolProp name="HTTPSampler.DO_MULTIPART_POST">false</boolProp>
+          <stringProp name="HTTPSampler.embedded_url_re"></stringProp>
+          <stringProp name="HTTPSampler.connect_timeout"></stringProp>
+          <stringProp name="HTTPSampler.response_timeout"></stringProp>
+        </HTTPSamplerProxy>
+        <hashTree>
+          <ResponseAssertion guiclass="AssertionGui" testclass="ResponseAssertion" testname="Response Assertion" enabled="true">
+            <collectionProp name="Asserion.test_strings">
+              <stringProp name="49586">200</stringProp>
+            </collectionProp>
+            <stringProp name="Assertion.custom_message"></stringProp>
+            <stringProp name="Assertion.test_field">Assertion.response_code</stringProp>
+            <boolProp name="Assertion.assume_success">false</boolProp>
+            <intProp name="Assertion.test_type">8</intProp>
+          </ResponseAssertion>
+          <hashTree/>
+        </hashTree>
+        <TestAction guiclass="TestActionGui" testclass="TestAction" testname="Think Time" enabled="true">
+          <intProp name="ActionProcessor.action">1</intProp>
+          <intProp name="ActionProcessor.target">0</intProp>
+          <stringProp name="ActionProcessor.duration">${thinkTime}</stringProp>
+        </TestAction>
+        <hashTree>
+          <UniformRandomTimer guiclass="UniformRandomTimerGui" testclass="UniformRandomTimer" testname="Pause" enabled="true">
+            <stringProp name="ConstantTimer.delay">1000</stringProp>
+            <stringProp name="RandomTimer.range">100</stringProp>
+          </UniformRandomTimer>
+          <hashTree/>
+        </hashTree>
+        <ResultCollector guiclass="StatVisualizer" testclass="ResultCollector" testname="Aggregate Report" enabled="true">
+          <boolProp name="ResultCollector.error_logging">false</boolProp>
+          <objProp>
+            <name>saveConfig</name>
+            <value class="SampleSaveConfiguration">
+              <time>true</time>
+              <latency>true</latency>
+              <timestamp>true</timestamp>
+              <success>true</success>
+              <label>true</label>
+              <code>true</code>
+              <message>true</message>
+              <threadName>true</threadName>
+              <dataType>true</dataType>
+              <encoding>false</encoding>
+              <assertions>true</assertions>
+              <subresults>true</subresults>
+              <responseData>false</responseData>
+              <samplerData>false</samplerData>
+              <xml>false</xml>
+              <fieldNames>true</fieldNames>
+              <responseHeaders>false</responseHeaders>
+              <requestHeaders>false</requestHeaders>
+              <responseDataOnError>false</responseDataOnError>
+              <saveAssertionResultsFailureMessage>true</saveAssertionResultsFailureMessage>
+              <assertionsResultsToSave>0</assertionsResultsToSave>
+              <bytes>true</bytes>
+              <sentBytes>true</sentBytes>
+              <url>true</url>
+              <threadCounts>true</threadCounts>
+              <idleTime>true</idleTime>
+              <connectTime>true</connectTime>
+            </value>
+          </objProp>
+          <stringProp name="filename">~/Results/current.json Stress Test - Parallel calls - Aggregate Report.csv</stringProp>
+        </ResultCollector>
+        <hashTree/>
         <ResultCollector guiclass="StatGraphVisualizer" testclass="ResultCollector" testname="Aggregate Graph" enabled="true">
           <boolProp name="ResultCollector.error_logging">false</boolProp>
           <objProp>
@@ -358,7 +561,7 @@
               <connectTime>true</connectTime>
             </value>
           </objProp>
-          <stringProp name="filename">C:\JMeter\JmeterProject\JMeter\Results\current.json - Stress Test - 100 threads 10 calls - Graph Results.csv</stringProp>
+          <stringProp name="filename">~/Results/current.json - Stress Test - 100 threads 10 calls - Graph Results.csv</stringProp>
         </ResultCollector>
         <hashTree/>
         <ResultCollector guiclass="RespTimeGraphVisualizer" testclass="ResultCollector" testname="Response Time Graph" enabled="true">
@@ -469,11 +672,11 @@
               <connectTime>true</connectTime>
             </value>
           </objProp>
-          <stringProp name="filename">C:\JMeter\JmeterProject\JMeter\Results\current.json - Stress Test - 100 threads 10 calls - Results table.csv</stringProp>
+          <stringProp name="filename">~/Results/current.json - Stress Test - 100 threads 10 calls - Results table.csv</stringProp>
         </ResultCollector>
         <hashTree/>
       </hashTree>
-      <ThreadGroup guiclass="ThreadGroupGui" testclass="ThreadGroup" testname="/forecast.json Stress Test" enabled="true">
+      <ThreadGroup guiclass="ThreadGroupGui" testclass="ThreadGroup" testname="/forecast.json Stress Test - Parallel calls" enabled="true">
         <stringProp name="ThreadGroup.on_sample_error">continue</stringProp>
         <elementProp name="ThreadGroup.main_controller" elementType="LoopController" guiclass="LoopControlPanel" testclass="LoopController" testname="Loop Controller" enabled="true">
           <boolProp name="LoopController.continue_forever">false</boolProp>
@@ -587,7 +790,7 @@
           </UniformRandomTimer>
           <hashTree/>
         </hashTree>
-        <HTTPSamplerProxy guiclass="HttpTestSampleGui" testclass="HTTPSamplerProxy" testname="Forcast - ${whereToSearchFor} - 1 day - AQI false - alerts true" enabled="false">
+        <HTTPSamplerProxy guiclass="HttpTestSampleGui" testclass="HTTPSamplerProxy" testname="Forcast - ${whereToSearchFor} - 1 day - AQI false - alerts true" enabled="true">
           <elementProp name="HTTPsampler.Arguments" elementType="Arguments" guiclass="HTTPArgumentsPanel" testclass="Arguments" testname="User Defined Variables" enabled="true">
             <collectionProp name="Arguments.arguments">
               <elementProp name="q" elementType="HTTPArgument">
@@ -646,7 +849,7 @@
           </ResponseAssertion>
           <hashTree/>
         </hashTree>
-        <TestAction guiclass="TestActionGui" testclass="TestAction" testname="Think Time" enabled="false">
+        <TestAction guiclass="TestActionGui" testclass="TestAction" testname="Think Time" enabled="true">
           <intProp name="ActionProcessor.action">1</intProp>
           <intProp name="ActionProcessor.target">0</intProp>
           <stringProp name="ActionProcessor.duration">${thinkTime}</stringProp>
@@ -658,7 +861,7 @@
           </UniformRandomTimer>
           <hashTree/>
         </hashTree>
-        <HTTPSamplerProxy guiclass="HttpTestSampleGui" testclass="HTTPSamplerProxy" testname="Forcast - ${whereToSearchFor} - 1 day - AQI true - alerts false" enabled="false">
+        <HTTPSamplerProxy guiclass="HttpTestSampleGui" testclass="HTTPSamplerProxy" testname="Forcast - ${whereToSearchFor} - 1 day - AQI true - alerts false" enabled="true">
           <elementProp name="HTTPsampler.Arguments" elementType="Arguments" guiclass="HTTPArgumentsPanel" testclass="Arguments" testname="User Defined Variables" enabled="true">
             <collectionProp name="Arguments.arguments">
               <elementProp name="q" elementType="HTTPArgument">
@@ -717,7 +920,7 @@
           </ResponseAssertion>
           <hashTree/>
         </hashTree>
-        <TestAction guiclass="TestActionGui" testclass="TestAction" testname="Think Time" enabled="false">
+        <TestAction guiclass="TestActionGui" testclass="TestAction" testname="Think Time" enabled="true">
           <intProp name="ActionProcessor.action">1</intProp>
           <intProp name="ActionProcessor.target">0</intProp>
           <stringProp name="ActionProcessor.duration">${thinkTime}</stringProp>
@@ -729,7 +932,7 @@
           </UniformRandomTimer>
           <hashTree/>
         </hashTree>
-        <HTTPSamplerProxy guiclass="HttpTestSampleGui" testclass="HTTPSamplerProxy" testname="Forcast - ${whereToSearchFor} - 1 day - AQI false - alerts false" enabled="false">
+        <HTTPSamplerProxy guiclass="HttpTestSampleGui" testclass="HTTPSamplerProxy" testname="Forcast - ${whereToSearchFor} - 1 day - AQI false - alerts false" enabled="true">
           <elementProp name="HTTPsampler.Arguments" elementType="Arguments" guiclass="HTTPArgumentsPanel" testclass="Arguments" testname="User Defined Variables" enabled="true">
             <collectionProp name="Arguments.arguments">
               <elementProp name="q" elementType="HTTPArgument">
@@ -788,7 +991,7 @@
           </ResponseAssertion>
           <hashTree/>
         </hashTree>
-        <TestAction guiclass="TestActionGui" testclass="TestAction" testname="Think Time" enabled="false">
+        <TestAction guiclass="TestActionGui" testclass="TestAction" testname="Think Time" enabled="true">
           <intProp name="ActionProcessor.action">1</intProp>
           <intProp name="ActionProcessor.target">0</intProp>
           <stringProp name="ActionProcessor.duration">${thinkTime}</stringProp>
@@ -871,7 +1074,7 @@
               <connectTime>true</connectTime>
             </value>
           </objProp>
-          <stringProp name="filename">C:\JMeter\JmeterProject\JMeter\Results\forecast.json - Stress Test - 100 threads 10 calls - Graph Results.csv</stringProp>
+          <stringProp name="filename">~/Results/forecast.json - Stress Test - 100 threads 10 calls - Graph Results.csv</stringProp>
         </ResultCollector>
         <hashTree/>
         <ResultCollector guiclass="RespTimeGraphVisualizer" testclass="ResultCollector" testname="Response Time Graph" enabled="true">
@@ -982,11 +1185,11 @@
               <connectTime>true</connectTime>
             </value>
           </objProp>
-          <stringProp name="filename">C:\JMeter\JmeterProject\JMeter\Results\forecast.json - Stress Test - 100 threads 10 calls - Results table.csv</stringProp>
+          <stringProp name="filename">~/Results/forecast.json - Stress Test - 100 threads 10 calls - Results table.csv</stringProp>
         </ResultCollector>
         <hashTree/>
       </hashTree>
-      <ThreadGroup guiclass="ThreadGroupGui" testclass="ThreadGroup" testname="/search.json Stress Test" enabled="true">
+      <ThreadGroup guiclass="ThreadGroupGui" testclass="ThreadGroup" testname="/search.json Stress Test - Parallel calls" enabled="true">
         <stringProp name="ThreadGroup.on_sample_error">continue</stringProp>
         <elementProp name="ThreadGroup.main_controller" elementType="LoopController" guiclass="LoopControlPanel" testclass="LoopController" testname="Loop Controller" enabled="true">
           <boolProp name="LoopController.continue_forever">false</boolProp>
@@ -1150,7 +1353,7 @@
               <connectTime>true</connectTime>
             </value>
           </objProp>
-          <stringProp name="filename">C:\JMeter\JmeterProject\JMeter\Results\search.json - Stress Test - 100 threads 10 calls - Graph Results.csv</stringProp>
+          <stringProp name="filename">~/Results/search.json - Stress Test - 100 threads 10 calls - Graph Results.csv</stringProp>
         </ResultCollector>
         <hashTree/>
         <ResultCollector guiclass="RespTimeGraphVisualizer" testclass="ResultCollector" testname="Response Time Graph" enabled="true">
@@ -1261,18 +1464,18 @@
               <connectTime>true</connectTime>
             </value>
           </objProp>
-          <stringProp name="filename">C:\JMeter\JmeterProject\JMeter\Results\search.json - Stress Test - 100 threads 10 calls - Results table.csv</stringProp>
+          <stringProp name="filename">~/Results/search.json - Stress Test - 100 threads 10 calls - Results table.csv</stringProp>
         </ResultCollector>
         <hashTree/>
       </hashTree>
-      <ThreadGroup guiclass="ThreadGroupGui" testclass="ThreadGroup" testname="/history.json Stress Test" enabled="true">
+      <ThreadGroup guiclass="ThreadGroupGui" testclass="ThreadGroup" testname="/history.json Stress Test - Parallel calls" enabled="true">
         <stringProp name="ThreadGroup.on_sample_error">continue</stringProp>
         <elementProp name="ThreadGroup.main_controller" elementType="LoopController" guiclass="LoopControlPanel" testclass="LoopController" testname="Loop Controller" enabled="true">
           <boolProp name="LoopController.continue_forever">false</boolProp>
-          <stringProp name="LoopController.loops">10</stringProp>
+          <stringProp name="LoopController.loops">1</stringProp>
         </elementProp>
-        <stringProp name="ThreadGroup.num_threads">100</stringProp>
-        <stringProp name="ThreadGroup.ramp_time">100</stringProp>
+        <stringProp name="ThreadGroup.num_threads">1</stringProp>
+        <stringProp name="ThreadGroup.ramp_time">1</stringProp>
         <boolProp name="ThreadGroup.scheduler">false</boolProp>
         <stringProp name="ThreadGroup.duration"></stringProp>
         <stringProp name="ThreadGroup.delay"></stringProp>
@@ -1282,46 +1485,15 @@
         <BeanShellPreProcessor guiclass="TestBeanGUI" testclass="BeanShellPreProcessor" testname="BeanShell PreProcessor" enabled="true">
           <boolProp name="resetInterpreter">true</boolProp>
           <stringProp name="parameters"></stringProp>
-          <stringProp name="filename"></stringProp>
-          <stringProp name="script">import java.text.SimpleDateFormat; // necessary
-import java.util.Calendar; // imports
-import java.util.Date;
-
-SimpleDateFormat sdf = new SimpleDateFormat(&quot;yyyy-MM-dd&quot;); // define date format
-Date date = sdf.parse(vars.get(&quot;dateYesterday&quot;)); // get dateYesterday from User Defined variables
-
-Calendar cal = Calendar.getInstance(); // get Calendar instance
-
-// Edit the first date
-cal.setTime(date); // set Calendar&apos;s time to be dateMinus1
-cal.add(Calendar.DATE, -1); // subtract 1 day from the original date
-date = cal.getTime(); // set the new value for dateMinus1
-vars.put(&quot;dateYesterday&quot;,sdf.format(date)); // update dateYesterday JMeter variable
-
-log.info(&quot;dateYesterday=&quot; + vars.get(&quot;dateYesterday&quot;)); // print value of dateYesterday to jmeter.log
-</stringProp>
+          <stringProp name="filename">${pathToScripts}/ScriptToGetYesterday.js</stringProp>
+          <stringProp name="script"></stringProp>
         </BeanShellPreProcessor>
         <hashTree/>
-        <BeanShellPreProcessor guiclass="TestBeanGUI" testclass="BeanShellPreProcessor" testname="BeanShell PreProcessor" enabled="false">
+        <BeanShellPreProcessor guiclass="TestBeanGUI" testclass="BeanShellPreProcessor" testname="BeanShell PreProcessor" enabled="true">
           <boolProp name="resetInterpreter">true</boolProp>
           <stringProp name="parameters"></stringProp>
-          <stringProp name="filename"></stringProp>
-          <stringProp name="script">import java.text.SimpleDateFormat; // necessary
-import java.util.Calendar; // imports
-import java.util.Date;
-
-SimpleDateFormat sdf = new SimpleDateFormat(&quot;yyyy-MM-dd&quot;); // define date format
-Date date = sdf.parse(vars.get(&quot;dateYesterday&quot;)); // get date2DaysAgo from User Defined variables
-
-Calendar cal = Calendar.getInstance(); // get Calendar instance
-
-// Edit the second date
-cal.setTime(date); // set Calendar time to date
-cal.add(Calendar.DATE, -2); // subtract 2 days from the original date
-date = cal.getTime(); // set the new value for date
-vars.put(&quot;date2DaysAgo&quot;,sdf.format(date)); // update date2DaysAgo JMeter variable
-
-log.info(&quot;date2DaysAgo=&quot; + vars.get(&quot;date2DaysAgo&quot;)); // print value of date2DaysAgo to jmeter.log</stringProp>
+          <stringProp name="filename">${pathToScripts}/ScriptToGet2DaysAgo.js</stringProp>
+          <stringProp name="script"></stringProp>
         </BeanShellPreProcessor>
         <hashTree/>
         <ConfigTestElement guiclass="HttpDefaultsGui" testclass="ConfigTestElement" testname="HTTP Request Defaults" enabled="true">
@@ -1410,7 +1582,7 @@ log.info(&quot;date2DaysAgo=&quot; + vars.get(&quot;date2DaysAgo&quot;)); // pri
           </UniformRandomTimer>
           <hashTree/>
         </hashTree>
-        <HTTPSamplerProxy guiclass="HttpTestSampleGui" testclass="HTTPSamplerProxy" testname="History - ${whereToSearchFor} - date 2 days ago" enabled="false">
+        <HTTPSamplerProxy guiclass="HttpTestSampleGui" testclass="HTTPSamplerProxy" testname="History - ${whereToSearchFor} - date 2 days ago" enabled="true">
           <elementProp name="HTTPsampler.Arguments" elementType="Arguments" guiclass="HTTPArgumentsPanel" testclass="Arguments" testname="User Defined Variables" enabled="true">
             <collectionProp name="Arguments.arguments">
               <elementProp name="q" elementType="HTTPArgument">
@@ -1455,7 +1627,7 @@ log.info(&quot;date2DaysAgo=&quot; + vars.get(&quot;date2DaysAgo&quot;)); // pri
           </ResponseAssertion>
           <hashTree/>
         </hashTree>
-        <TestAction guiclass="TestActionGui" testclass="TestAction" testname="Think Time" enabled="false">
+        <TestAction guiclass="TestActionGui" testclass="TestAction" testname="Think Time" enabled="true">
           <intProp name="ActionProcessor.action">1</intProp>
           <intProp name="ActionProcessor.target">0</intProp>
           <stringProp name="ActionProcessor.duration">${thinkTime}</stringProp>
@@ -1538,7 +1710,7 @@ log.info(&quot;date2DaysAgo=&quot; + vars.get(&quot;date2DaysAgo&quot;)); // pri
               <connectTime>true</connectTime>
             </value>
           </objProp>
-          <stringProp name="filename">C:\JMeter\JmeterProject\JMeter\Results\history.json - Stress Test - 100 threads 10 calls - Graph Results.csv</stringProp>
+          <stringProp name="filename">~/Results/history.json - Stress Test - 100 threads 10 calls - Graph Results.csv</stringProp>
         </ResultCollector>
         <hashTree/>
         <ResultCollector guiclass="RespTimeGraphVisualizer" testclass="ResultCollector" testname="Response Time Graph" enabled="true">
@@ -1649,18 +1821,18 @@ log.info(&quot;date2DaysAgo=&quot; + vars.get(&quot;date2DaysAgo&quot;)); // pri
               <connectTime>true</connectTime>
             </value>
           </objProp>
-          <stringProp name="filename">C:\JMeter\JmeterProject\JMeter\Results\history.json - Stress Test - 100 threads 10 calls - Results table.csv</stringProp>
+          <stringProp name="filename">~/Results/history.json - Stress Test - 100 threads 10 calls - Results table.csv</stringProp>
         </ResultCollector>
         <hashTree/>
       </hashTree>
-      <ThreadGroup guiclass="ThreadGroupGui" testclass="ThreadGroup" testname="/future.json Stress Test" enabled="true">
+      <ThreadGroup guiclass="ThreadGroupGui" testclass="ThreadGroup" testname="/future.json Stress Test - Parallel calls" enabled="true">
         <stringProp name="ThreadGroup.on_sample_error">continue</stringProp>
         <elementProp name="ThreadGroup.main_controller" elementType="LoopController" guiclass="LoopControlPanel" testclass="LoopController" testname="Loop Controller" enabled="true">
           <boolProp name="LoopController.continue_forever">false</boolProp>
-          <stringProp name="LoopController.loops">10</stringProp>
+          <stringProp name="LoopController.loops">1</stringProp>
         </elementProp>
-        <stringProp name="ThreadGroup.num_threads">100</stringProp>
-        <stringProp name="ThreadGroup.ramp_time">100</stringProp>
+        <stringProp name="ThreadGroup.num_threads">1</stringProp>
+        <stringProp name="ThreadGroup.ramp_time">1</stringProp>
         <boolProp name="ThreadGroup.scheduler">false</boolProp>
         <stringProp name="ThreadGroup.duration"></stringProp>
         <stringProp name="ThreadGroup.delay"></stringProp>
@@ -1668,47 +1840,17 @@ log.info(&quot;date2DaysAgo=&quot; + vars.get(&quot;date2DaysAgo&quot;)); // pri
       </ThreadGroup>
       <hashTree>
         <BeanShellPreProcessor guiclass="TestBeanGUI" testclass="BeanShellPreProcessor" testname="BeanShell PreProcessor" enabled="true">
-          <stringProp name="filename"></stringProp>
+          <stringProp name="filename">${pathToScripts}/ScriptToGet14DaysFromNow.js</stringProp>
           <stringProp name="parameters"></stringProp>
           <boolProp name="resetInterpreter">false</boolProp>
-          <stringProp name="script">import java.text.SimpleDateFormat; // necessary
-import java.util.Calendar; // imports
-import java.util.Date;
-
-SimpleDateFormat sdf = new SimpleDateFormat(&quot;yyyy-MM-dd&quot;); // define date format
-Date date = sdf.parse(vars.get(&quot;date14DaysFromNow&quot;)); // get date14DaysFromNow from User Defined variables
-
-Calendar cal = Calendar.getInstance(); // get Calendar instance
-
-// Edit the first date
-cal.setTime(date); // set Calendar&apos;s time to be date
-cal.add(Calendar.DATE, 14); // add 14 days to the original date
-date = cal.getTime(); // set the new value for date
-vars.put(&quot;date14DaysFromNow&quot;,sdf.format(date)); // update date14DaysFromNow JMeter variable
-
-log.info(&quot;date14DaysFromNow=&quot; + vars.get(&quot;date14DaysFromNow&quot;)); // print value of date14DaysFromNow to jmeter.log</stringProp>
+          <stringProp name="script"></stringProp>
         </BeanShellPreProcessor>
         <hashTree/>
-        <BeanShellPreProcessor guiclass="TestBeanGUI" testclass="BeanShellPreProcessor" testname="BeanShell PreProcessor" enabled="false">
+        <BeanShellPreProcessor guiclass="TestBeanGUI" testclass="BeanShellPreProcessor" testname="BeanShell PreProcessor" enabled="true">
           <boolProp name="resetInterpreter">false</boolProp>
           <stringProp name="parameters"></stringProp>
-          <stringProp name="filename"></stringProp>
-          <stringProp name="script">import java.text.SimpleDateFormat; // necessary
-import java.util.Calendar; // imports
-import java.util.Date;
-
-SimpleDateFormat sdf = new SimpleDateFormat(&quot;yyyy-MM-dd&quot;); // define date format
-Date date = sdf.parse(vars.get(&quot;date300DaysFromNow&quot;)); // get date300DaysFromNow from User Defined variables
-
-Calendar cal = Calendar.getInstance(); // get Calendar instance
-
-// Edit the second date
-cal.setTime(date); // set Calendar time to date
-cal.add(Calendar.DATE, 1300); // add 300 days to the original date
-date = cal.getTime(); // set the new value for date
-vars.put(&quot;date300DaysFromNow&quot;,sdf.format(date)); // update date300DaysFromNow JMeter variable
-
-log.info(&quot;date300DaysFromNow=&quot; + vars.get(&quot;date300DaysFromNow&quot;)); // print value of date300DaysFromNow to jmeter.log</stringProp>
+          <stringProp name="filename">${pathToScripts}/ScriptToGet300DaysFromNow.js</stringProp>
+          <stringProp name="script"></stringProp>
         </BeanShellPreProcessor>
         <hashTree/>
         <ConfigTestElement guiclass="HttpDefaultsGui" testclass="ConfigTestElement" testname="HTTP Request Defaults" enabled="true">
@@ -1797,7 +1939,7 @@ log.info(&quot;date300DaysFromNow=&quot; + vars.get(&quot;date300DaysFromNow&quo
           </UniformRandomTimer>
           <hashTree/>
         </hashTree>
-        <HTTPSamplerProxy guiclass="HttpTestSampleGui" testclass="HTTPSamplerProxy" testname="Future - ${whereToSearchFor} - date 300 days from now" enabled="false">
+        <HTTPSamplerProxy guiclass="HttpTestSampleGui" testclass="HTTPSamplerProxy" testname="Future - ${whereToSearchFor} - date 300 days from now" enabled="true">
           <elementProp name="HTTPsampler.Arguments" elementType="Arguments" guiclass="HTTPArgumentsPanel" testclass="Arguments" testname="User Defined Variables" enabled="true">
             <collectionProp name="Arguments.arguments">
               <elementProp name="q" elementType="HTTPArgument">
@@ -1842,7 +1984,7 @@ log.info(&quot;date300DaysFromNow=&quot; + vars.get(&quot;date300DaysFromNow&quo
           </ResponseAssertion>
           <hashTree/>
         </hashTree>
-        <TestAction guiclass="TestActionGui" testclass="TestAction" testname="Think Time" enabled="false">
+        <TestAction guiclass="TestActionGui" testclass="TestAction" testname="Think Time" enabled="true">
           <intProp name="ActionProcessor.action">1</intProp>
           <intProp name="ActionProcessor.target">0</intProp>
           <stringProp name="ActionProcessor.duration">${thinkTime}</stringProp>
@@ -1925,7 +2067,7 @@ log.info(&quot;date300DaysFromNow=&quot; + vars.get(&quot;date300DaysFromNow&quo
               <connectTime>true</connectTime>
             </value>
           </objProp>
-          <stringProp name="filename">C:\JMeter\JmeterProject\JMeter\Results\future.json - Stress Test - 100 threads 10 calls - Graph Results.csv</stringProp>
+          <stringProp name="filename">~/Results/future.json - Stress Test - 100 threads 10 calls - Graph Results.csv</stringProp>
         </ResultCollector>
         <hashTree/>
         <ResultCollector guiclass="RespTimeGraphVisualizer" testclass="ResultCollector" testname="Response Time Graph" enabled="true">
@@ -2036,18 +2178,18 @@ log.info(&quot;date300DaysFromNow=&quot; + vars.get(&quot;date300DaysFromNow&quo
               <connectTime>true</connectTime>
             </value>
           </objProp>
-          <stringProp name="filename">C:\JMeter\JmeterProject\JMeter\Results\future.json - Stress Test - 100 threads 10 calls - Results table.csv</stringProp>
+          <stringProp name="filename">~/Results/future.json - Stress Test - 100 threads 10 calls - Results table.csv</stringProp>
         </ResultCollector>
         <hashTree/>
       </hashTree>
-      <ThreadGroup guiclass="ThreadGroupGui" testclass="ThreadGroup" testname="/astronomy.json Stress Test" enabled="true">
+      <ThreadGroup guiclass="ThreadGroupGui" testclass="ThreadGroup" testname="/astronomy.json Stress Test - Parallel calls" enabled="true">
         <stringProp name="ThreadGroup.on_sample_error">continue</stringProp>
         <elementProp name="ThreadGroup.main_controller" elementType="LoopController" guiclass="LoopControlPanel" testclass="LoopController" testname="Loop Controller" enabled="true">
           <boolProp name="LoopController.continue_forever">false</boolProp>
-          <stringProp name="LoopController.loops">10</stringProp>
+          <stringProp name="LoopController.loops">1</stringProp>
         </elementProp>
-        <stringProp name="ThreadGroup.num_threads">100</stringProp>
-        <stringProp name="ThreadGroup.ramp_time">100</stringProp>
+        <stringProp name="ThreadGroup.num_threads">1</stringProp>
+        <stringProp name="ThreadGroup.ramp_time">1</stringProp>
         <boolProp name="ThreadGroup.scheduler">false</boolProp>
         <stringProp name="ThreadGroup.duration"></stringProp>
         <stringProp name="ThreadGroup.delay"></stringProp>
@@ -2057,45 +2199,15 @@ log.info(&quot;date300DaysFromNow=&quot; + vars.get(&quot;date300DaysFromNow&quo
         <BeanShellPreProcessor guiclass="TestBeanGUI" testclass="BeanShellPreProcessor" testname="BeanShell PreProcessor" enabled="true">
           <boolProp name="resetInterpreter">false</boolProp>
           <stringProp name="parameters"></stringProp>
-          <stringProp name="filename"></stringProp>
-          <stringProp name="script">import java.text.SimpleDateFormat; // necessary
-import java.util.Calendar; // imports
-import java.util.Date;
-
-SimpleDateFormat sdf = new SimpleDateFormat(&quot;yyyy-MM-dd&quot;); // define date format
-Date date = sdf.parse(vars.get(&quot;dateTomorrow&quot;)); // get dateTomorrow from User Defined variables
-
-Calendar cal = Calendar.getInstance(); // get Calendar instance
-
-// Edit the first date
-cal.setTime(date); // set Calendar&apos;s time to be date
-cal.add(Calendar.DATE, 1); // add 1 day from the original date
-date = cal.getTime(); // set the new value for date
-vars.put(&quot;dateTomorrow&quot;,sdf.format(date)); // update dateTomorrow JMeter variable
-
-log.info(&quot;dateTomorrow=&quot; + vars.get(&quot;dateTomorrow&quot;)); // print value of dateTomorrow to jmeter.log</stringProp>
+          <stringProp name="filename">${pathToScripts}/ScriptToGetTomorrow.js</stringProp>
+          <stringProp name="script"></stringProp>
         </BeanShellPreProcessor>
         <hashTree/>
-        <BeanShellPreProcessor guiclass="TestBeanGUI" testclass="BeanShellPreProcessor" testname="BeanShell PreProcessor" enabled="false">
+        <BeanShellPreProcessor guiclass="TestBeanGUI" testclass="BeanShellPreProcessor" testname="BeanShell PreProcessor" enabled="true">
           <boolProp name="resetInterpreter">false</boolProp>
           <stringProp name="parameters"></stringProp>
-          <stringProp name="filename"></stringProp>
-          <stringProp name="script">import java.text.SimpleDateFormat; // necessary
-import java.util.Calendar; // imports
-import java.util.Date;
-
-SimpleDateFormat sdf = new SimpleDateFormat(&quot;yyyy-MM-dd&quot;); // define date format
-Date date = sdf.parse(vars.get(&quot;date2DaysFromNow&quot;)); // get date2DaysFromNow from User Defined variables
-
-Calendar cal = Calendar.getInstance(); // get Calendar instance
-
-// Edit the second date
-cal.setTime(date); // set Calendar time to date
-cal.add(Calendar.DATE, 2); // add 2 days from the original date
-date = cal.getTime(); // set the new value for date
-vars.put(&quot;date2DaysFromNow&quot;,sdf.format(date)); // update date2DaysFromNow JMeter variable
-
-log.info(&quot;date2DaysFromNow=&quot; + vars.get(&quot;date2DaysFromNow&quot;)); // print value of date2DaysFromNow to jmeter.log</stringProp>
+          <stringProp name="filename">${pathToScripts}/ScriptToGet2DaysFromNow.js</stringProp>
+          <stringProp name="script"></stringProp>
         </BeanShellPreProcessor>
         <hashTree/>
         <ConfigTestElement guiclass="HttpDefaultsGui" testclass="ConfigTestElement" testname="HTTP Request Defaults" enabled="true">
@@ -2184,7 +2296,7 @@ log.info(&quot;date2DaysFromNow=&quot; + vars.get(&quot;date2DaysFromNow&quot;))
           </UniformRandomTimer>
           <hashTree/>
         </hashTree>
-        <HTTPSamplerProxy guiclass="HttpTestSampleGui" testclass="HTTPSamplerProxy" testname="Astronomy - ${whereToSearchFor} - date 2 days from now" enabled="false">
+        <HTTPSamplerProxy guiclass="HttpTestSampleGui" testclass="HTTPSamplerProxy" testname="Astronomy - ${whereToSearchFor} - date 2 days from now" enabled="true">
           <elementProp name="HTTPsampler.Arguments" elementType="Arguments" guiclass="HTTPArgumentsPanel" testclass="Arguments" testname="User Defined Variables" enabled="true">
             <collectionProp name="Arguments.arguments">
               <elementProp name="q" elementType="HTTPArgument">
@@ -2229,7 +2341,7 @@ log.info(&quot;date2DaysFromNow=&quot; + vars.get(&quot;date2DaysFromNow&quot;))
           </ResponseAssertion>
           <hashTree/>
         </hashTree>
-        <TestAction guiclass="TestActionGui" testclass="TestAction" testname="Think Time" enabled="false">
+        <TestAction guiclass="TestActionGui" testclass="TestAction" testname="Think Time" enabled="true">
           <intProp name="ActionProcessor.action">1</intProp>
           <intProp name="ActionProcessor.target">0</intProp>
           <stringProp name="ActionProcessor.duration">${thinkTime}</stringProp>
@@ -2312,7 +2424,7 @@ log.info(&quot;date2DaysFromNow=&quot; + vars.get(&quot;date2DaysFromNow&quot;))
               <connectTime>true</connectTime>
             </value>
           </objProp>
-          <stringProp name="filename">C:\JMeter\JmeterProject\JMeter\Results\astronomy.json - Stress Test - 100 threads 10 calls - Graph Results.csv</stringProp>
+          <stringProp name="filename">~/Results/astronomy.json - Stress Test - 100 threads 10 calls - Graph Results.csv</stringProp>
         </ResultCollector>
         <hashTree/>
         <ResultCollector guiclass="RespTimeGraphVisualizer" testclass="ResultCollector" testname="Response Time Graph" enabled="true">
@@ -2423,11 +2535,11 @@ log.info(&quot;date2DaysFromNow=&quot; + vars.get(&quot;date2DaysFromNow&quot;))
               <connectTime>true</connectTime>
             </value>
           </objProp>
-          <stringProp name="filename">C:\JMeter\JmeterProject\JMeter\Results\astronomy.json - Stress Test - 100 threads 10 calls - Results table.csv</stringProp>
+          <stringProp name="filename">~/Results/astronomy.json - Stress Test - 100 threads 10 calls - Results table.csv</stringProp>
         </ResultCollector>
         <hashTree/>
       </hashTree>
-      <ThreadGroup guiclass="ThreadGroupGui" testclass="ThreadGroup" testname="/timezone.json Stress Test" enabled="true">
+      <ThreadGroup guiclass="ThreadGroupGui" testclass="ThreadGroup" testname="/timezone.json Stress Test - Parallel calls" enabled="true">
         <stringProp name="ThreadGroup.on_sample_error">continue</stringProp>
         <elementProp name="ThreadGroup.main_controller" elementType="LoopController" guiclass="LoopControlPanel" testclass="LoopController" testname="Loop Controller" enabled="true">
           <boolProp name="LoopController.continue_forever">false</boolProp>
@@ -2591,7 +2703,7 @@ log.info(&quot;date2DaysFromNow=&quot; + vars.get(&quot;date2DaysFromNow&quot;))
               <connectTime>true</connectTime>
             </value>
           </objProp>
-          <stringProp name="filename">C:\JMeter\JmeterProject\JMeter\Results\timezone.json - Stress Test - 100 threads 10 calls - Graph Results.csv</stringProp>
+          <stringProp name="filename">~/Results/timezone.json - Stress Test - 100 threads 10 calls - Graph Results.csv</stringProp>
         </ResultCollector>
         <hashTree/>
         <ResultCollector guiclass="RespTimeGraphVisualizer" testclass="ResultCollector" testname="Response Time Graph" enabled="true">
@@ -2702,11 +2814,11 @@ log.info(&quot;date2DaysFromNow=&quot; + vars.get(&quot;date2DaysFromNow&quot;))
               <connectTime>true</connectTime>
             </value>
           </objProp>
-          <stringProp name="filename">C:\JMeter\JmeterProject\JMeter\Results\timezone.json - Stress Test - 100 threads 10 calls - Results table.csv</stringProp>
+          <stringProp name="filename">~/Results/timezone.json - Stress Test - 100 threads 10 calls - Results table.csv</stringProp>
         </ResultCollector>
         <hashTree/>
       </hashTree>
-      <ThreadGroup guiclass="ThreadGroupGui" testclass="ThreadGroup" testname="/sports.json Performance Test" enabled="true">
+      <ThreadGroup guiclass="ThreadGroupGui" testclass="ThreadGroup" testname="/sports.json Stress Test - Parallel calls" enabled="true">
         <stringProp name="ThreadGroup.on_sample_error">continue</stringProp>
         <elementProp name="ThreadGroup.main_controller" elementType="LoopController" guiclass="LoopControlPanel" testclass="LoopController" testname="Loop Controller" enabled="true">
           <boolProp name="LoopController.continue_forever">false</boolProp>
@@ -2870,7 +2982,7 @@ log.info(&quot;date2DaysFromNow=&quot; + vars.get(&quot;date2DaysFromNow&quot;))
               <connectTime>true</connectTime>
             </value>
           </objProp>
-          <stringProp name="filename">C:\JMeter\JmeterProject\JMeter\Results\sports.json - Stress Test - 100 threads 10 calls - Graph Results.csv</stringProp>
+          <stringProp name="filename">~/Results/sports.json - Stress Test - 100 threads 10 calls - Graph Results.csv</stringProp>
         </ResultCollector>
         <hashTree/>
         <ResultCollector guiclass="RespTimeGraphVisualizer" testclass="ResultCollector" testname="Response Time Graph" enabled="true">
@@ -2981,7 +3093,7 @@ log.info(&quot;date2DaysFromNow=&quot; + vars.get(&quot;date2DaysFromNow&quot;))
               <connectTime>true</connectTime>
             </value>
           </objProp>
-          <stringProp name="filename">C:\JMeter\JmeterProject\JMeter\Results\sports.json - Stress Test - 100 threads 10 calls - Results table.csv</stringProp>
+          <stringProp name="filename">~/Results/sports.json - Stress Test - 100 threads 10 calls - Results table.csv</stringProp>
         </ResultCollector>
         <hashTree/>
       </hashTree>

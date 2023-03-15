@@ -196,7 +196,7 @@
           </UniformRandomTimer>
           <hashTree/>
         </hashTree>
-        <HTTPSamplerProxy guiclass="HttpTestSampleGui" testclass="HTTPSamplerProxy" testname="Current - ${whereToSearchFor} - AQI false " enabled="false">
+        <HTTPSamplerProxy guiclass="HttpTestSampleGui" testclass="HTTPSamplerProxy" testname="Current - ${whereToSearchFor} - AQI false " enabled="true">
           <elementProp name="HTTPsampler.Arguments" elementType="Arguments" guiclass="HTTPArgumentsPanel" testclass="Arguments" testname="User Defined Variables" enabled="true">
             <collectionProp name="Arguments.arguments">
               <elementProp name="q" elementType="HTTPArgument">
@@ -241,7 +241,7 @@
           </ResponseAssertion>
           <hashTree/>
         </hashTree>
-        <TestAction guiclass="TestActionGui" testclass="TestAction" testname="Think Time" enabled="false">
+        <TestAction guiclass="TestActionGui" testclass="TestAction" testname="Think Time" enabled="true">
           <intProp name="ActionProcessor.action">1</intProp>
           <intProp name="ActionProcessor.target">0</intProp>
           <stringProp name="ActionProcessor.duration">${thinkTime}</stringProp>
@@ -324,7 +324,7 @@
               <connectTime>true</connectTime>
             </value>
           </objProp>
-          <stringProp name="filename">C:\JMeter\JmeterProject\JMeter\Results\current.json - Spike Test - max 1000 threads - Graph Results.csv </stringProp>
+          <stringProp name="filename">~/Results/current.json - Spike Test - max 1000 threads - Graph Results.csv </stringProp>
         </ResultCollector>
         <hashTree/>
         <ResultCollector guiclass="RespTimeGraphVisualizer" testclass="ResultCollector" testname="Response Time Graph" enabled="true">
@@ -361,7 +361,7 @@
               <connectTime>true</connectTime>
             </value>
           </objProp>
-          <stringProp name="filename">C:\JMeter\JmeterProject\JMeter\Results\current.json - Spike Test - max 1000 threads - Response Time Graph Results.csv </stringProp>
+          <stringProp name="filename">~/Results/current.json - Spike Test - max 1000 threads - Response Time Graph Results.csv </stringProp>
         </ResultCollector>
         <hashTree/>
         <ResultCollector guiclass="ViewResultsFullVisualizer" testclass="ResultCollector" testname="View Results Tree" enabled="true">
@@ -435,7 +435,7 @@
               <connectTime>true</connectTime>
             </value>
           </objProp>
-          <stringProp name="filename">C:\JMeter\JmeterProject\JMeter\Results\current.json - Spike Test - max 1000 threads - Results table.csv </stringProp>
+          <stringProp name="filename">~/Results/current.json - Spike Test - max 1000 threads - Results table.csv </stringProp>
         </ResultCollector>
         <hashTree/>
       </hashTree>
@@ -591,7 +591,7 @@
           </UniformRandomTimer>
           <hashTree/>
         </hashTree>
-        <HTTPSamplerProxy guiclass="HttpTestSampleGui" testclass="HTTPSamplerProxy" testname="Forcast - ${whereToSearchFor} - 1 day - AQI false - alerts true" enabled="false">
+        <HTTPSamplerProxy guiclass="HttpTestSampleGui" testclass="HTTPSamplerProxy" testname="Forcast - ${whereToSearchFor} - 1 day - AQI false - alerts true" enabled="true">
           <elementProp name="HTTPsampler.Arguments" elementType="Arguments" guiclass="HTTPArgumentsPanel" testclass="Arguments" testname="User Defined Variables" enabled="true">
             <collectionProp name="Arguments.arguments">
               <elementProp name="q" elementType="HTTPArgument">
@@ -650,7 +650,7 @@
           </ResponseAssertion>
           <hashTree/>
         </hashTree>
-        <TestAction guiclass="TestActionGui" testclass="TestAction" testname="Think Time" enabled="false">
+        <TestAction guiclass="TestActionGui" testclass="TestAction" testname="Think Time" enabled="true">
           <intProp name="ActionProcessor.action">1</intProp>
           <intProp name="ActionProcessor.target">0</intProp>
           <stringProp name="ActionProcessor.duration">${thinkTime}</stringProp>
@@ -662,7 +662,7 @@
           </UniformRandomTimer>
           <hashTree/>
         </hashTree>
-        <HTTPSamplerProxy guiclass="HttpTestSampleGui" testclass="HTTPSamplerProxy" testname="Forcast - ${whereToSearchFor} - 1 day - AQI true - alerts false" enabled="false">
+        <HTTPSamplerProxy guiclass="HttpTestSampleGui" testclass="HTTPSamplerProxy" testname="Forcast - ${whereToSearchFor} - 1 day - AQI true - alerts false" enabled="true">
           <elementProp name="HTTPsampler.Arguments" elementType="Arguments" guiclass="HTTPArgumentsPanel" testclass="Arguments" testname="User Defined Variables" enabled="true">
             <collectionProp name="Arguments.arguments">
               <elementProp name="q" elementType="HTTPArgument">
@@ -721,7 +721,7 @@
           </ResponseAssertion>
           <hashTree/>
         </hashTree>
-        <TestAction guiclass="TestActionGui" testclass="TestAction" testname="Think Time" enabled="false">
+        <TestAction guiclass="TestActionGui" testclass="TestAction" testname="Think Time" enabled="true">
           <intProp name="ActionProcessor.action">1</intProp>
           <intProp name="ActionProcessor.target">0</intProp>
           <stringProp name="ActionProcessor.duration">${thinkTime}</stringProp>
@@ -733,7 +733,7 @@
           </UniformRandomTimer>
           <hashTree/>
         </hashTree>
-        <HTTPSamplerProxy guiclass="HttpTestSampleGui" testclass="HTTPSamplerProxy" testname="Forcast - ${whereToSearchFor} - 1 day - AQI false - alerts false" enabled="false">
+        <HTTPSamplerProxy guiclass="HttpTestSampleGui" testclass="HTTPSamplerProxy" testname="Forcast - ${whereToSearchFor} - 1 day - AQI false - alerts false" enabled="true">
           <elementProp name="HTTPsampler.Arguments" elementType="Arguments" guiclass="HTTPArgumentsPanel" testclass="Arguments" testname="User Defined Variables" enabled="true">
             <collectionProp name="Arguments.arguments">
               <elementProp name="q" elementType="HTTPArgument">
@@ -792,7 +792,7 @@
           </ResponseAssertion>
           <hashTree/>
         </hashTree>
-        <TestAction guiclass="TestActionGui" testclass="TestAction" testname="Think Time" enabled="false">
+        <TestAction guiclass="TestActionGui" testclass="TestAction" testname="Think Time" enabled="true">
           <intProp name="ActionProcessor.action">1</intProp>
           <intProp name="ActionProcessor.target">0</intProp>
           <stringProp name="ActionProcessor.duration">${thinkTime}</stringProp>
@@ -875,7 +875,7 @@
               <connectTime>true</connectTime>
             </value>
           </objProp>
-          <stringProp name="filename">C:\JMeter\JmeterProject\JMeter\Results\forecast.json - Spilke Test - max 1000 threads - Graph Results.csv </stringProp>
+          <stringProp name="filename">~/Results/forecast.json - Spilke Test - max 1000 threads - Graph Results.csv </stringProp>
         </ResultCollector>
         <hashTree/>
         <ResultCollector guiclass="RespTimeGraphVisualizer" testclass="ResultCollector" testname="Response Time Graph" enabled="true">
@@ -912,7 +912,7 @@
               <connectTime>true</connectTime>
             </value>
           </objProp>
-          <stringProp name="filename">C:\JMeter\JmeterProject\JMeter\Results\forecast.json - Spilke Test - max 1000 threads - Response time Graph Results.csv </stringProp>
+          <stringProp name="filename">~/Results/forecast.json - Spilke Test - max 1000 threads - Response time Graph Results.csv </stringProp>
         </ResultCollector>
         <hashTree/>
         <ResultCollector guiclass="ViewResultsFullVisualizer" testclass="ResultCollector" testname="View Results Tree" enabled="true">
@@ -986,7 +986,7 @@
               <connectTime>true</connectTime>
             </value>
           </objProp>
-          <stringProp name="filename">C:\JMeter\JmeterProject\JMeter\Results\forecast.json - Spilke Test - max 1000  threads - Results table.csv </stringProp>
+          <stringProp name="filename">~/Results/forecast.json - Spilke Test - max 1000  threads - Results table.csv </stringProp>
         </ResultCollector>
         <hashTree/>
       </hashTree>
@@ -1192,7 +1192,7 @@
               <connectTime>true</connectTime>
             </value>
           </objProp>
-          <stringProp name="filename">C:\JMeter\JmeterProject\JMeter\Results\search.json - Spilke Test - max 1000 threads - Graph Results.csv </stringProp>
+          <stringProp name="filename">~/Results/search.json - Spilke Test - max 1000 threads - Graph Results.csv </stringProp>
         </ResultCollector>
         <hashTree/>
         <ResultCollector guiclass="RespTimeGraphVisualizer" testclass="ResultCollector" testname="Response Time Graph" enabled="true">
@@ -1229,7 +1229,7 @@
               <connectTime>true</connectTime>
             </value>
           </objProp>
-          <stringProp name="filename">C:\JMeter\JmeterProject\JMeter\Results\search.json - Spilke Test - max 1000 threads - Response time Graph Results.csv </stringProp>
+          <stringProp name="filename">~/Results/search.json - Spilke Test - max 1000 threads - Response time Graph Results.csv </stringProp>
         </ResultCollector>
         <hashTree/>
         <ResultCollector guiclass="ViewResultsFullVisualizer" testclass="ResultCollector" testname="View Results Tree" enabled="true">
@@ -1303,7 +1303,7 @@
               <connectTime>true</connectTime>
             </value>
           </objProp>
-          <stringProp name="filename">C:\JMeter\JmeterProject\JMeter\Results\search.json - Spilke Test - max 1000 threads - Results table.csv </stringProp>
+          <stringProp name="filename">~/Results/search.json - Spilke Test - max 1000 threads - Results table.csv </stringProp>
         </ResultCollector>
         <hashTree/>
       </hashTree>
@@ -1382,7 +1382,7 @@ log.info(&quot;dateYesterday=&quot; + vars.get(&quot;dateYesterday&quot;)); // p
 </stringProp>
         </BeanShellPreProcessor>
         <hashTree/>
-        <BeanShellPreProcessor guiclass="TestBeanGUI" testclass="BeanShellPreProcessor" testname="BeanShell PreProcessor" enabled="false">
+        <BeanShellPreProcessor guiclass="TestBeanGUI" testclass="BeanShellPreProcessor" testname="BeanShell PreProcessor" enabled="true">
           <boolProp name="resetInterpreter">true</boolProp>
           <stringProp name="parameters"></stringProp>
           <stringProp name="filename"></stringProp>
@@ -1490,7 +1490,7 @@ log.info(&quot;date2DaysAgo=&quot; + vars.get(&quot;date2DaysAgo&quot;)); // pri
           </UniformRandomTimer>
           <hashTree/>
         </hashTree>
-        <HTTPSamplerProxy guiclass="HttpTestSampleGui" testclass="HTTPSamplerProxy" testname="History - ${whereToSearchFor} - date 2 days ago" enabled="false">
+        <HTTPSamplerProxy guiclass="HttpTestSampleGui" testclass="HTTPSamplerProxy" testname="History - ${whereToSearchFor} - date 2 days ago" enabled="true">
           <elementProp name="HTTPsampler.Arguments" elementType="Arguments" guiclass="HTTPArgumentsPanel" testclass="Arguments" testname="User Defined Variables" enabled="true">
             <collectionProp name="Arguments.arguments">
               <elementProp name="q" elementType="HTTPArgument">
@@ -1535,7 +1535,7 @@ log.info(&quot;date2DaysAgo=&quot; + vars.get(&quot;date2DaysAgo&quot;)); // pri
           </ResponseAssertion>
           <hashTree/>
         </hashTree>
-        <TestAction guiclass="TestActionGui" testclass="TestAction" testname="Think Time" enabled="false">
+        <TestAction guiclass="TestActionGui" testclass="TestAction" testname="Think Time" enabled="true">
           <intProp name="ActionProcessor.action">1</intProp>
           <intProp name="ActionProcessor.target">0</intProp>
           <stringProp name="ActionProcessor.duration">${thinkTime}</stringProp>
@@ -1618,7 +1618,7 @@ log.info(&quot;date2DaysAgo=&quot; + vars.get(&quot;date2DaysAgo&quot;)); // pri
               <connectTime>true</connectTime>
             </value>
           </objProp>
-          <stringProp name="filename">C:\JMeter\JmeterProject\JMeter\Results\history.json - Spilke Test - max 1000 threads - Graph Results.csv </stringProp>
+          <stringProp name="filename">~/Results/history.json - Spilke Test - max 1000 threads - Graph Results.csv </stringProp>
         </ResultCollector>
         <hashTree/>
         <ResultCollector guiclass="RespTimeGraphVisualizer" testclass="ResultCollector" testname="Response Time Graph" enabled="true">
@@ -1655,7 +1655,7 @@ log.info(&quot;date2DaysAgo=&quot; + vars.get(&quot;date2DaysAgo&quot;)); // pri
               <connectTime>true</connectTime>
             </value>
           </objProp>
-          <stringProp name="filename">C:\JMeter\JmeterProject\JMeter\Results\history.json - Spilke Test - max 1000 threads - Response time Graph Results.csv </stringProp>
+          <stringProp name="filename">~/Results/history.json - Spilke Test - max 1000 threads - Response time Graph Results.csv </stringProp>
         </ResultCollector>
         <hashTree/>
         <ResultCollector guiclass="ViewResultsFullVisualizer" testclass="ResultCollector" testname="View Results Tree" enabled="true">
@@ -1729,7 +1729,7 @@ log.info(&quot;date2DaysAgo=&quot; + vars.get(&quot;date2DaysAgo&quot;)); // pri
               <connectTime>true</connectTime>
             </value>
           </objProp>
-          <stringProp name="filename">C:\JMeter\JmeterProject\JMeter\Results\history.json - Spilke Test - max 1000 threads - Results table.csv </stringProp>
+          <stringProp name="filename">~/Results/history.json - Spilke Test - max 1000 threads - Results table.csv </stringProp>
         </ResultCollector>
         <hashTree/>
       </hashTree>
@@ -1807,7 +1807,7 @@ vars.put(&quot;date14DaysFromNow&quot;,sdf.format(date)); // update date14DaysFr
 log.info(&quot;date14DaysFromNow=&quot; + vars.get(&quot;date14DaysFromNow&quot;)); // print value of date14DaysFromNow to jmeter.log</stringProp>
         </BeanShellPreProcessor>
         <hashTree/>
-        <BeanShellPreProcessor guiclass="TestBeanGUI" testclass="BeanShellPreProcessor" testname="BeanShell PreProcessor" enabled="false">
+        <BeanShellPreProcessor guiclass="TestBeanGUI" testclass="BeanShellPreProcessor" testname="BeanShell PreProcessor" enabled="true">
           <boolProp name="resetInterpreter">false</boolProp>
           <stringProp name="parameters"></stringProp>
           <stringProp name="filename"></stringProp>
@@ -1915,7 +1915,7 @@ log.info(&quot;date300DaysFromNow=&quot; + vars.get(&quot;date300DaysFromNow&quo
           </UniformRandomTimer>
           <hashTree/>
         </hashTree>
-        <HTTPSamplerProxy guiclass="HttpTestSampleGui" testclass="HTTPSamplerProxy" testname="Future - ${whereToSearchFor} - date 300 days from now" enabled="false">
+        <HTTPSamplerProxy guiclass="HttpTestSampleGui" testclass="HTTPSamplerProxy" testname="Future - ${whereToSearchFor} - date 300 days from now" enabled="true">
           <elementProp name="HTTPsampler.Arguments" elementType="Arguments" guiclass="HTTPArgumentsPanel" testclass="Arguments" testname="User Defined Variables" enabled="true">
             <collectionProp name="Arguments.arguments">
               <elementProp name="q" elementType="HTTPArgument">
@@ -1960,7 +1960,7 @@ log.info(&quot;date300DaysFromNow=&quot; + vars.get(&quot;date300DaysFromNow&quo
           </ResponseAssertion>
           <hashTree/>
         </hashTree>
-        <TestAction guiclass="TestActionGui" testclass="TestAction" testname="Think Time" enabled="false">
+        <TestAction guiclass="TestActionGui" testclass="TestAction" testname="Think Time" enabled="true">
           <intProp name="ActionProcessor.action">1</intProp>
           <intProp name="ActionProcessor.target">0</intProp>
           <stringProp name="ActionProcessor.duration">${thinkTime}</stringProp>
@@ -2043,7 +2043,7 @@ log.info(&quot;date300DaysFromNow=&quot; + vars.get(&quot;date300DaysFromNow&quo
               <connectTime>true</connectTime>
             </value>
           </objProp>
-          <stringProp name="filename">C:\JMeter\JmeterProject\JMeter\Results\future.json - Spilke Test - max 1000 threads - Graph Results.csv </stringProp>
+          <stringProp name="filename">~/Results/future.json - Spilke Test - max 1000 threads - Graph Results.csv </stringProp>
         </ResultCollector>
         <hashTree/>
         <ResultCollector guiclass="RespTimeGraphVisualizer" testclass="ResultCollector" testname="Response Time Graph" enabled="true">
@@ -2080,7 +2080,7 @@ log.info(&quot;date300DaysFromNow=&quot; + vars.get(&quot;date300DaysFromNow&quo
               <connectTime>true</connectTime>
             </value>
           </objProp>
-          <stringProp name="filename">C:\JMeter\JmeterProject\JMeter\Results\future.json - Spilke Test - max 1000 threads - Response time Graph Results.csv </stringProp>
+          <stringProp name="filename">~/Results/future.json - Spilke Test - max 1000 threads - Response time Graph Results.csv </stringProp>
         </ResultCollector>
         <hashTree/>
         <ResultCollector guiclass="ViewResultsFullVisualizer" testclass="ResultCollector" testname="View Results Tree" enabled="true">
@@ -2154,7 +2154,7 @@ log.info(&quot;date300DaysFromNow=&quot; + vars.get(&quot;date300DaysFromNow&quo
               <connectTime>true</connectTime>
             </value>
           </objProp>
-          <stringProp name="filename">C:\JMeter\JmeterProject\JMeter\Results\future.json - Spilke Test - max 1000 threads - Results table.csv </stringProp>
+          <stringProp name="filename">~/Results/future.json - Spilke Test - max 1000 threads - Results table.csv </stringProp>
         </ResultCollector>
         <hashTree/>
       </hashTree>
@@ -2232,7 +2232,7 @@ vars.put(&quot;dateTomorrow&quot;,sdf.format(date)); // update dateTomorrow JMet
 log.info(&quot;dateTomorrow=&quot; + vars.get(&quot;dateTomorrow&quot;)); // print value of dateTomorrow to jmeter.log</stringProp>
         </BeanShellPreProcessor>
         <hashTree/>
-        <BeanShellPreProcessor guiclass="TestBeanGUI" testclass="BeanShellPreProcessor" testname="BeanShell PreProcessor" enabled="false">
+        <BeanShellPreProcessor guiclass="TestBeanGUI" testclass="BeanShellPreProcessor" testname="BeanShell PreProcessor" enabled="true">
           <boolProp name="resetInterpreter">false</boolProp>
           <stringProp name="parameters"></stringProp>
           <stringProp name="filename"></stringProp>
@@ -2340,7 +2340,7 @@ log.info(&quot;date2DaysFromNow=&quot; + vars.get(&quot;date2DaysFromNow&quot;))
           </UniformRandomTimer>
           <hashTree/>
         </hashTree>
-        <HTTPSamplerProxy guiclass="HttpTestSampleGui" testclass="HTTPSamplerProxy" testname="Astronomy - ${whereToSearchFor} - date 2 days from now" enabled="false">
+        <HTTPSamplerProxy guiclass="HttpTestSampleGui" testclass="HTTPSamplerProxy" testname="Astronomy - ${whereToSearchFor} - date 2 days from now" enabled="true">
           <elementProp name="HTTPsampler.Arguments" elementType="Arguments" guiclass="HTTPArgumentsPanel" testclass="Arguments" testname="User Defined Variables" enabled="true">
             <collectionProp name="Arguments.arguments">
               <elementProp name="q" elementType="HTTPArgument">
@@ -2385,7 +2385,7 @@ log.info(&quot;date2DaysFromNow=&quot; + vars.get(&quot;date2DaysFromNow&quot;))
           </ResponseAssertion>
           <hashTree/>
         </hashTree>
-        <TestAction guiclass="TestActionGui" testclass="TestAction" testname="Think Time" enabled="false">
+        <TestAction guiclass="TestActionGui" testclass="TestAction" testname="Think Time" enabled="true">
           <intProp name="ActionProcessor.action">1</intProp>
           <intProp name="ActionProcessor.target">0</intProp>
           <stringProp name="ActionProcessor.duration">${thinkTime}</stringProp>
@@ -2468,7 +2468,7 @@ log.info(&quot;date2DaysFromNow=&quot; + vars.get(&quot;date2DaysFromNow&quot;))
               <connectTime>true</connectTime>
             </value>
           </objProp>
-          <stringProp name="filename">C:\JMeter\JmeterProject\JMeter\Results\astronomy.json - Spilke Test - max 1000 threads - Graph Results.csv</stringProp>
+          <stringProp name="filename">~/Results/astronomy.json - Spilke Test - max 1000 threads - Graph Results.csv</stringProp>
         </ResultCollector>
         <hashTree/>
         <ResultCollector guiclass="RespTimeGraphVisualizer" testclass="ResultCollector" testname="Response Time Graph" enabled="true">
@@ -2505,7 +2505,7 @@ log.info(&quot;date2DaysFromNow=&quot; + vars.get(&quot;date2DaysFromNow&quot;))
               <connectTime>true</connectTime>
             </value>
           </objProp>
-          <stringProp name="filename">C:\JMeter\JmeterProject\JMeter\Results\astronomy.json - Spilke Test - max 1000 threads - Response time Graph Results.csv </stringProp>
+          <stringProp name="filename">~/Results/astronomy.json - Spilke Test - max 1000 threads - Response time Graph Results.csv </stringProp>
         </ResultCollector>
         <hashTree/>
         <ResultCollector guiclass="ViewResultsFullVisualizer" testclass="ResultCollector" testname="View Results Tree" enabled="true">
@@ -2579,7 +2579,7 @@ log.info(&quot;date2DaysFromNow=&quot; + vars.get(&quot;date2DaysFromNow&quot;))
               <connectTime>true</connectTime>
             </value>
           </objProp>
-          <stringProp name="filename">C:\JMeter\JmeterProject\JMeter\Results\astronomy.json - Spilke Test - max 1000 threads - Results table.csv </stringProp>
+          <stringProp name="filename">~/Results/astronomy.json - Spilke Test - max 1000 threads - Results table.csv </stringProp>
         </ResultCollector>
         <hashTree/>
       </hashTree>
@@ -2785,7 +2785,7 @@ log.info(&quot;date2DaysFromNow=&quot; + vars.get(&quot;date2DaysFromNow&quot;))
               <connectTime>true</connectTime>
             </value>
           </objProp>
-          <stringProp name="filename">C:\JMeter\JmeterProject\JMeter\Results\timezone.json - Spilke Test - max 1000 threads - Graph Results.csv</stringProp>
+          <stringProp name="filename">~/Results/timezone.json - Spilke Test - max 1000 threads - Graph Results.csv</stringProp>
         </ResultCollector>
         <hashTree/>
         <ResultCollector guiclass="RespTimeGraphVisualizer" testclass="ResultCollector" testname="Response Time Graph" enabled="true">
@@ -2822,7 +2822,7 @@ log.info(&quot;date2DaysFromNow=&quot; + vars.get(&quot;date2DaysFromNow&quot;))
               <connectTime>true</connectTime>
             </value>
           </objProp>
-          <stringProp name="filename">C:\JMeter\JmeterProject\JMeter\Results\timezone.json - Spilke Test - max 1000 threads - Response time Graph Results.csv</stringProp>
+          <stringProp name="filename">~/Results/timezone.json - Spilke Test - max 1000 threads - Response time Graph Results.csv</stringProp>
         </ResultCollector>
         <hashTree/>
         <ResultCollector guiclass="ViewResultsFullVisualizer" testclass="ResultCollector" testname="View Results Tree" enabled="true">
@@ -2896,7 +2896,7 @@ log.info(&quot;date2DaysFromNow=&quot; + vars.get(&quot;date2DaysFromNow&quot;))
               <connectTime>true</connectTime>
             </value>
           </objProp>
-          <stringProp name="filename">C:\JMeter\JmeterProject\JMeter\Results\timezone.json - Spilke Test - max 1000 threads - Results table.csv</stringProp>
+          <stringProp name="filename">~/Results/timezone.json - Spilke Test - max 1000 threads - Results table.csv</stringProp>
         </ResultCollector>
         <hashTree/>
       </hashTree>
@@ -3102,7 +3102,7 @@ log.info(&quot;date2DaysFromNow=&quot; + vars.get(&quot;date2DaysFromNow&quot;))
               <connectTime>true</connectTime>
             </value>
           </objProp>
-          <stringProp name="filename">C:\JMeter\JmeterProject\JMeter\Results\sports.json - Spilke Test - max 1000 threads - Graph Results.csv </stringProp>
+          <stringProp name="filename">~/Results/sports.json - Spilke Test - max 1000 threads - Graph Results.csv </stringProp>
         </ResultCollector>
         <hashTree/>
         <ResultCollector guiclass="RespTimeGraphVisualizer" testclass="ResultCollector" testname="Response Time Graph" enabled="true">
@@ -3139,7 +3139,7 @@ log.info(&quot;date2DaysFromNow=&quot; + vars.get(&quot;date2DaysFromNow&quot;))
               <connectTime>true</connectTime>
             </value>
           </objProp>
-          <stringProp name="filename">C:\JMeter\JmeterProject\JMeter\Results\sports.json - Spilke Test - max 1000 threads - Response time Graph Results.csv </stringProp>
+          <stringProp name="filename">~/Results/sports.json - Spilke Test - max 1000 threads - Response time Graph Results.csv </stringProp>
         </ResultCollector>
         <hashTree/>
         <ResultCollector guiclass="ViewResultsFullVisualizer" testclass="ResultCollector" testname="View Results Tree" enabled="true">
@@ -3213,7 +3213,7 @@ log.info(&quot;date2DaysFromNow=&quot; + vars.get(&quot;date2DaysFromNow&quot;))
               <connectTime>true</connectTime>
             </value>
           </objProp>
-          <stringProp name="filename">C:\JMeter\JmeterProject\JMeter\Results\sports.json - Spilke Test - max 1000 threads - Results table.csv </stringProp>
+          <stringProp name="filename">~/Results/sports.json - Spilke Test - max 1000 threads - Results table.csv </stringProp>
         </ResultCollector>
         <hashTree/>
       </hashTree>
